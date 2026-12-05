@@ -15,7 +15,7 @@ const detach = attachTwoslashPopups({hideDelayMs: 200});
 
 ## What it does
 
-- The popup goes under its token, or above it when there is no room below and there is room above, and keeps at least `edge` px from the viewport's left and right sides.
+- The popup goes under its token, or above it when there is no room below. One that fits on neither side, a tall popup on a short screen, goes on the side with more room, pulled back inside the viewport, even if it then covers the token. It keeps at least `edge` px from the viewport's edges.
 - While the page or the code block scrolls, the popup moves with its token. It goes away when the token leaves the visible part of the viewport or of its block.
 - Moving the pointer from the token onto the popup keeps it open, so a long signature can be read and selected. Leaving both closes it after `hideDelayMs`; Escape closes it at once.
 - The function returns `detach`, which removes the layer and every listener.

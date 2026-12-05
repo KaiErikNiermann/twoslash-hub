@@ -74,7 +74,7 @@ import { attachTwoslashPopups } from "@appulsauce/twoslash-hub/client";
 const detach = attachTwoslashPopups();
 ```
 
-The rich renderer puts each token's popup inside its `<pre>`, which clips it when the block scrolls sideways. `attachTwoslashPopups` shows a copy of the hovered token's popup in one `position: fixed` layer with the classes `twoslash twoslash-floating`, under the token, or above it when there is no room below. The layer moves with its token when the page or the code block scrolls, and goes away when the token leaves the visible part of the viewport or of its block, or on Escape. Styling stays with the site.
+The rich renderer puts each token's popup inside its `<pre>`, which clips it when the block scrolls sideways. `attachTwoslashPopups` shows a copy of the hovered token's popup in one `position: fixed` layer with the classes `twoslash twoslash-floating`, under the token, or above it when there is no room below. A popup that fits on neither side goes on the roomier one, pulled back inside the viewport. The layer moves with its token when the page or the code block scrolls, and goes away when the token leaves the visible part of the viewport or of its block, or on Escape. Styling stays with the site.
 
 ## Licenses
 

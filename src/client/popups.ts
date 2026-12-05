@@ -39,6 +39,22 @@ function visiblePart(rect: DOMRect, clip: Element | null, view: Window): DOMRect
   return right > left && bottom > top ? new DOMRect(left, top, right - left, bottom - top) : null;
 }
 
+/**
+ * The top of a popup `height` tall beside `anchor`: below it if it fits there,
+ * else above it if it fits there. When it fits on neither side (a tall popup on
+ * a short screen), it goes on the side with more room, pulled back inside the
+ * viewport, so it may cover the token rather than leave the screen.
+ */
+function popupTop(anchor: DOMRect, height: number, viewHeight: number, gap: number, edge: number): number {
+  const below = anchor.bottom + gap;
+  if (below + height <= viewHeight - edge) return below;
+  const above = anchor.top - gap - height;
+  if (above >= edge) return above;
+  const roomBelow = viewHeight - edge - below;
+  const roomAbove = anchor.top - gap - edge;
+  return roomBelow >= roomAbove ? Math.max(edge, Math.min(below, viewHeight - edge - height)) : edge;
+}
+
 /** Starts showing popups; returns a function that removes the layer and every listener. */
 export function attachTwoslashPopups(options: TwoslashPopupsOptions = {}): () => void {
   const doc = options.document ?? document;
@@ -67,7 +83,7 @@ export function attachTwoslashPopups(options: TwoslashPopupsOptions = {}): () =>
     layer.replaceChildren();
   };
 
-  /** Puts the layer under its token (above it when there is no room below), or hides it. */
+  /** Puts the layer beside its token (see popupTop), or hides it. */
   const place = (): void => {
     frame = 0;
     if (!token) return;
@@ -77,9 +93,7 @@ export function attachTwoslashPopups(options: TwoslashPopupsOptions = {}): () =>
       return;
     }
     const { offsetWidth: width, offsetHeight: height } = layer;
-    const below = anchor.bottom + gap;
-    const above = anchor.top - gap - height;
-    const top = below + height > view.innerHeight - edge && above >= edge ? above : below;
+    const top = popupTop(anchor, height, view.innerHeight, gap, edge);
     const left = Math.max(edge, Math.min(anchor.left, view.innerWidth - width - edge));
     layer.style.insetBlockStart = `${String(top)}px`;
     layer.style.insetInlineStart = `${String(left)}px`;

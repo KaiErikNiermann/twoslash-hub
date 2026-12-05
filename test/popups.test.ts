@@ -110,6 +110,22 @@ describe("attachTwoslashPopups", () => {
     expect(layer().style.insetBlockStart).toBe("434px");
   });
 
+  it("stays on the screen when it fits neither above nor below the token", async () => {
+    // 400 px on a 600 px screen, token at 250: 320 px free below, 236 above.
+    Object.defineProperty(layer(), "offsetHeight", { value: 400, configurable: true });
+    boxAt(page.pre, { left: 0, top: 200, width: 400, height: 200 });
+    boxAt(page.token, { left: 20, top: 250, width: 10, height: 16 });
+    hover(page.token);
+    // On the roomier side, below, pulled up to end `edge` (8) px above the bottom.
+    expect(layer().style.insetBlockStart).toBe("192px");
+    boxAt(page.token, { left: 20, top: 330, width: 10, height: 16 });
+    page.pre.dispatchEvent(new Event("scroll"));
+    await frame();
+    // Token at 330, still inside its block: 240 px free below, 316 above, so
+    // above, held `edge` px below the top.
+    expect(layer().style.insetBlockStart).toBe("8px");
+  });
+
   it("hides after the pointer leaves, and at once on Escape", async () => {
     hover(page.token);
     hover(document.querySelector("p") ?? document.body);
