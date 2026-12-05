@@ -9,6 +9,10 @@ One [Twoslash](https://twoslash.netlify.app/) entry point for every language. A 
 
 Status: 0.1.0, not on npm yet. Sites vendor the packed tarball (`just pack`).
 
+## How it fits with Twoslash
+
+`@shikijs/twoslash` is the frontend: a Shiki transformer that calls one analyser per block and renders its hovers, queries and errors. `twoslash` (TypeScript) and `twoslash-svelte` (Svelte) are analysers, and answer in `twoslash-protocol`'s node shape. twoslash-hub is the analyser the transformer calls: it hands each block to the backend registered for its language, either one of those analysers in-process, or, for languages with no Twoslash analyser (Python, Rust, ...), an external program that reports hovers and errors as JSON, with the hub doing the Twoslash notation for it. The docs page [How it works](https://kaierikniermann.github.io/twoslash-hub/docs/how-it-works) has the diagram and the reasons.
+
 ## Use
 
 ```ts

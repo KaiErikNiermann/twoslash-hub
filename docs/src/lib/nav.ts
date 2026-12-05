@@ -26,6 +26,12 @@ export const NAV: readonly NavSection[] = [
         summary: 'One Twoslash entry point for every language.',
       },
       {
+        title: 'How it works',
+        path: '/docs/how-it-works',
+        summary:
+          'Where the hub sits between Shiki and the analysers behind it, and why it exists.',
+      },
+      {
         title: 'Installation',
         path: '/docs/installation',
         summary:
