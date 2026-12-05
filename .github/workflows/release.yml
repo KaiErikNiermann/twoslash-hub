@@ -46,7 +46,7 @@ jobs:
           fi
       - run: pnpm install --frozen-lockfile
       # just check includes the docs site, whose lint runs semgrep from Poetry.
-      - run: pipx install poetry && just docs-lint-venv
+      - run: pipx install poetry==2.3.2 && just docs-lint-venv
       - run: just check
       - run: mkdir -p .scratch/pack && pnpm pack --pack-destination .scratch/pack
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
