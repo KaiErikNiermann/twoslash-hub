@@ -10,6 +10,7 @@ import path from "node:path";
 import {
   createTransformerFactory,
   rendererRich,
+  type RendererRichOptions,
   type TransformerTwoslashOptions,
   type TwoslashShikiFunction,
   type TwoslashShikiReturn,
@@ -109,6 +110,8 @@ const DEFAULT_ALIASES: Readonly<Record<string, string>> = {
 export interface TransformerTwoslashHubOptions extends Omit<TransformerTwoslashOptions, "twoslasher" | "langs"> {
   /** Directory for a {@link fileCache}; ignored when `typesCache` is given. */
   cacheDir?: string;
+  /** Options for the default rich renderer; ignored when `renderer` is given. */
+  rendererRich?: RendererRichOptions;
 }
 
 /**
@@ -117,9 +120,9 @@ export interface TransformerTwoslashHubOptions extends Omit<TransformerTwoslashO
  * except `twoslasher` and `langs`, which come from the hub.
  */
 export function transformerTwoslashHub(hub: TwoslashHub, options: TransformerTwoslashHubOptions = {}): ShikiTransformer {
-  const { cacheDir, langAlias, ...rest } = options;
+  const { cacheDir, langAlias, rendererRich: richOptions, ...rest } = options;
   const typesCache = rest.typesCache ?? (cacheDir === undefined ? undefined : fileCache(hub, cacheDir));
-  const factory = createTransformerFactory(hub.twoslasher, rendererRich());
+  const factory = createTransformerFactory(hub.twoslasher, rendererRich(richOptions));
   return factory({
     ...rest,
     ...(typesCache && { typesCache }),

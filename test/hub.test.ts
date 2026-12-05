@@ -144,4 +144,16 @@ describe("transformerTwoslashHub", () => {
     }
     expect(readdirSync(path.join(scratch, "render"))).toHaveLength(3);
   });
+
+  it("passes rendererRich options to the renderer", async () => {
+    const highlighter = await createHighlighter({ themes: ["github-light"], langs: ["python"] });
+    const hub = createTwoslashHub([words()]);
+    const transformers = [
+      transformerTwoslashHub(hub, {
+        rendererRich: { renderMarkdown: (markdown) => [{ type: "element", tagName: "mark", properties: {}, children: [{ type: "text", value: markdown }] }] },
+      }),
+    ];
+    const html = highlighter.codeToHtml("c = 3", { lang: "python", theme: "github-light", transformers });
+    expect(html).toContain("<mark>lang py</mark>");
+  });
 });
