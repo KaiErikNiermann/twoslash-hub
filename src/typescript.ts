@@ -4,7 +4,7 @@ import { createTwoslasher, type TwoslashOptions } from "twoslash";
 import ts from "typescript";
 
 import type { Backend } from "./backend.ts";
-import { packageVersion } from "./versions.ts";
+import { lazy, packageVersion } from "./versions.ts";
 
 const LANGS = ["ts", "tsx", "js", "jsx", "mts", "cts"] as const;
 
@@ -15,9 +15,12 @@ const LANGS = ["ts", "tsx", "js", "jsx", "mts", "cts"] as const;
  */
 export function typescript(options: TwoslashOptions = {}): Backend {
   const twoslasher = createTwoslasher(options);
+  const version = lazy(() => `twoslash@${packageVersion("twoslash")} typescript@${ts.version}`);
   return {
     id: "typescript",
-    version: `twoslash@${packageVersion("twoslash")} typescript@${ts.version}`,
+    get version() {
+      return version();
+    },
     langs: LANGS,
     run: (code, lang, execute) => twoslasher(code, lang, execute),
   };

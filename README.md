@@ -34,6 +34,10 @@ const html = highlighter.codeToHtml(code, {
 
 Each language belongs to one backend; registering two for the same language, or rendering a language with none, throws.
 
+The file cache (`cacheDir`, or `fileCache(hub, dir)` as `typesCache`) keys each result by the block's code, its language, the options and the backend's id and version. It does not see files the code imports, such as the types of a library a TypeScript snippet uses, so leave it off, or clear it, while those change.
+
+A backend's version is read from the installed packages' manifests the first time a cache asks for it. When a bundler has inlined twoslash-hub into a site's own build output (vite-plugin-svelte may do this for packages that list `svelte` as a peer), those packages may only be found from the working directory; if not, the error says so, and marking the hub external (`ssr.external` in Vite) fixes it.
+
 `@appulsauce/twoslash-hub/svelte` is a separate entry point, so a site without Svelte blocks needs neither `svelte` nor `twoslash-svelte` installed.
 
 ## The command protocol
