@@ -6,8 +6,9 @@ import security from "eslint-plugin-security";
 import globals from "globals";
 
 export default tseslint.config(
-  // test/fixtures/ holds backend stubs run as child processes, in plain JS.
-  { ignores: ["dist/", "node_modules/", "coverage/", ".scratch/", ".claude/", ".remember/", "plugins/", "test/fixtures/"] },
+  // test/fixtures/ holds backend stubs run as child processes, in plain JS;
+  // docs/ is the docs site, with its own ESLint configuration.
+  { ignores: ["dist/", "node_modules/", "coverage/", ".scratch/", ".claude/", ".remember/", "plugins/", "test/fixtures/", "docs/"] },
   eslint.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   sonarjs.configs.recommended,

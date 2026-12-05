@@ -1,0 +1,8 @@
+{
+  "tsconfig": "tsconfig.build.json",
+  "entries": {
+    "src/index.ts": "@appulsauce/twoslash-hub",
+    "src/svelte.ts": "@appulsauce/twoslash-hub/svelte",
+    "src/client/popups.ts": "@appulsauce/twoslash-hub/client"
+  }
+}

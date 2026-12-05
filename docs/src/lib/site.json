@@ -1,0 +1,10 @@
+{
+  "name": "twoslash-hub",
+  "package": "@appulsauce/twoslash-hub",
+  "description": "One Twoslash entry point for every language: dispatches each code block to the in-process TypeScript and Svelte twoslashers or to an external backend command, caches the results, and keeps hover popups on their token.",
+  "install": "pnpm add -D ./vendor/appulsauce-twoslash-hub-0.1.0.tgz",
+  "repository": "https://github.com/KaiErikNiermann/twoslash-hub",
+  "branch": "main",
+  "url": "https://kaierikniermann.github.io/twoslash-hub/",
+  "devPort": 5176
+}

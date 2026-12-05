@@ -1,0 +1,25 @@
+# Answers for the svelte-docs-template; `copier update` reads them. Change
+# an answer with `copier update --data key=value`, never by hand.
+_commit: e221d01
+_src_path: ../svelte-docs-template
+package_name: '@appulsauce/twoslash-hub'
+project_name: twoslash-hub
+description: 'One Twoslash entry point for every language: dispatches each code block
+    to the in-process TypeScript and Svelte twoslashers or to an external backend
+    command, caches the results, and keeps hover popups on their token.'
+github_repo: KaiErikNiermann/twoslash-hub
+default_branch: main
+site_url: https://kaierikniermann.github.io/twoslash-hub/
+docs_dir: docs
+library_dependency: workspace
+library_build: pnpm --dir .. run build
+install_command: pnpm add -D ./vendor/appulsauce-twoslash-hub-0.1.0.tgz
+has_api: true
+api_entries:
+    src/index.ts: '@appulsauce/twoslash-hub'
+    src/svelte.ts: '@appulsauce/twoslash-hub/svelte'
+    src/client/popups.ts: '@appulsauce/twoslash-hub/client'
+api_tsconfig: tsconfig.build.json
+twoslash: true
+pages_workflow: true
+dev_port: 5176

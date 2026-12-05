@@ -1,5 +1,9 @@
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
+# The docs site's recipes (docs, docs-check, docs-lint-venv, ...), rendered
+# from svelte-docs-template (.copier-answers.docs.yml).
+import 'docs/docs.just'
+
 # The repository on GitHub, named so gh never has to guess it.
 repo := "KaiErikNiermann/twoslash-hub"
 
@@ -55,8 +59,8 @@ pack: build
 
 # --- Combined ---
 
-# Everything the pre-push hook runs: lint, types, duplication, unused code, tests, build
-check: lint typecheck dup unused test build
+# Everything the pre-push hook runs: lint, types, duplication, unused code, tests, build, docs
+check: lint typecheck dup unused test build docs-check
 
 # --- Versioning ---
 
