@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.scratch/
+.twoslash-cache/
+LOG.md
+.claude/settings.local.json
+.upstream-issues/
+.playwright-mcp/
+.remember/
+plugins/*/.venv/
+plugins/*/.ruff_cache/
+__pycache__/
+*.tgz
