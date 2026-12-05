@@ -1,6 +1,6 @@
 # Answers for the svelte-docs-template; `copier update` reads them. Change
 # an answer with `copier update --data key=value`, never by hand.
-_commit: e221d01
+_commit: cef301a
 _src_path: ../svelte-docs-template
 package_name: '@appulsauce/twoslash-hub'
 project_name: twoslash-hub
