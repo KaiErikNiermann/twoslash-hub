@@ -56,6 +56,65 @@ pre .twoslash-popup-container {
 }
 ```
 
+## Doc comments
+
+A popup shows the token's doc comment under its type. Shiki's rich renderer passes the comment's Markdown through as plain text by default, so a site renders it through the `rendererRich` hooks:
+
+- `renderMarkdown` gets the comment body; `renderMarkdownInline` gets each tag's text. Both return hast nodes.
+- Shiki calls them with the hovered snippet's context as `this`, so `this.codeToHast` highlights a fenced example with the same highlighter and themes as the snippet.
+- Pass `transformers: []` when highlighting an example: otherwise twoslash type-checks it too.
+
+```ts
+import type {ElementContent} from 'hast';
+import {fromHtml} from 'hast-util-from-html';
+import {toString} from 'hast-util-to-string';
+import {marked} from 'marked';
+import type {ShikiTransformerContextCommon} from 'shiki';
+import {transformerTwoslashHub, type TwoslashHub} from '@appulsauce/twoslash-hub';
+
+declare const hub: TwoslashHub;
+
+/** HTML as hast nodes. */
+const nodes = (html: string): ElementContent[] =>
+  fromHtml(html, {fragment: true}).children.filter(
+    (node): node is ElementContent => node.type !== 'doctype'
+  );
+
+/** Each `<pre><code>` in `tree`, replaced by its highlighted block. */
+function highlightFences(
+  context: ShikiTransformerContextCommon,
+  tree: readonly ElementContent[]
+): ElementContent[] {
+  return tree.map((node) => {
+    if (node.type !== 'element') return node;
+    const [code] = node.children;
+    if (node.tagName !== 'pre' || code?.type !== 'element' || code.tagName !== 'code') {
+      return {...node, children: highlightFences(context, node.children)};
+    }
+    const classes = code.properties.className;
+    const fence = Array.isArray(classes) ? String(classes[0] ?? '') : '';
+    const [pre] = context.codeToHast(toString(code).trimEnd(), {
+      ...context.options,
+      lang: fence.replace(/^language-/, '') || 'ts',
+      meta: {},
+      transformers: [],
+    }).children;
+    return pre?.type === 'element' ? pre : node;
+  });
+}
+
+const twoslash = transformerTwoslashHub(hub, {
+  rendererRich: {
+    renderMarkdown(markdown) {
+      return highlightFences(this, nodes(marked.parse(markdown, {async: false})));
+    },
+    renderMarkdownInline: (markdown) => nodes(marked.parseInline(markdown, {async: false})),
+  },
+});
+```
+
+A fence in a language the highlighter has not loaded makes `codeToHast` throw; map unknown names to `text` first, as this site's `docs/highlight.ts` does.
+
 ## In a Svelte site
 
 Attach once in the root layout, so the listeners live as long as the page:
